@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock - Supermarket Inventory System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 25px;
+            text-align: center;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            min-width: 120px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* User Profile Styles */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 2px solid white;
+        }
+        
+        .user-details {
+            text-align: left;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .user-store {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .action-btn.delete-btn {
+            background: rgba(231, 76, 60, 0.8);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn.delete-btn:hover {
+            background: #e74c3c;
+            transform: scale(1.05);
+        }
+
+        /* Login page styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .login-header {
+            margin-bottom: 30px;
+        }
+        
+        .login-header i {
+            font-size: 3rem;
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+        
+        .login-header h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .login-header p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .user-role-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+            background: white;
+            color: #2ecc71;
+            border: 1px solid #2ecc71;
+        }
+        
+        /* Controls Section */
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #2ecc71;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        select, button {
+            padding: 12px 20px;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        select:focus, button:focus {
+            outline: none;
+            border-color: #2ecc71;
+        }
+
+        .btn-primary {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn-secondary {
+            background: #3498db;
+            color: white;
+            border: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: #2980b9;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+            border: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #34495e;
+            color: white;
+        }
+
+        th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            border-right: 1px solid #3d566e;
+        }
+
+        th:last-child {
+            border-right: none;
+        }
+
+        th i {
+            margin-left: 8px;
+            opacity: 0.7;
+        }
+
+        th.sortable {
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        th.sortable:hover {
+            background: #3d566e;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eef1f5;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f9fbfd;
+        }
+
+        tbody tr.expiring-soon {
+            background: #fff9e6;
+        }
+
+        tbody tr.expired {
+            background: #ffeaea;
+        }
+
+        tbody tr.new-item {
+            background: #e8f4fc;
+        }
+
+        td {
+            padding: 16px 15px;
+            border-right: 1px solid #eef1f5;
+        }
+
+        td:last-child {
+            border-right: none;
+        }
+
+        /* Column-specific styles */
+        .product-name {
+            font-weight: 600;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f6ef;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2ecc71;
+            font-size: 1.2rem;
+        }
+
+        .product-id {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .stock-cell {
+            font-weight: 600;
+        }
+
+        .stock-low {
+            color: #e74c3c;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stock-normal {
+            color: #27ae60;
+        }
+
+        .price-cell {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .location-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #555;
+        }
+
+        .location-desc-cell {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            max-width: 200px;
+        }
+
+        .location-icon {
+            color: #3498db;
+        }
+
+        .expiry-cell {
+            font-weight: 600;
+        }
+
+        .days-left {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .days-safe {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+
+        .days-warning {
+            background: #fef5e7;
+            color: #f39c12;
+        }
+
+        .days-danger {
+            background: #fdeaea;
+            color: #e74c3c;
+        }
+
+        .days-expired {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .actions-cell {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .edit-btn {
+            background: #e8f4fc;
+            color: #3498db;
+        }
+
+        .edit-btn:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        .sell-btn {
+            background: #f0f7eb;
+            color: #2ecc71;
+        }
+
+        .sell-btn:hover {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .delete-btn-table {
+            background: #fdeaea;
+            color: #e74c3c;
+        }
+
+        .delete-btn-table:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Summary Footer */
+        .summary-footer {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .summary-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .footer-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .undo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .undo-btn {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .undo-btn:hover {
+            background: #e67e22;
+        }
+
+        .undo-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .report-btn {
+            background: #9b59b6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .report-btn:hover {
+            background: #8e44ad;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #2ecc71;
+        }
+
+        .optional-note {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-left: 5px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .modal-footer {
+            padding: 15px 25px;
+            background: #f8f9fa;
+            border-radius: 0 0 12px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eef1f5;
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-info {
+            background: #e8f4fc;
+            color: #3498db;
+            border-left: 4px solid #3498db;
+        }
+
+        .alert-danger {
+            background: #fdeaea;
+            color: #e74c3c;
+            border-left: 4px solid #e74c3c;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.4s, opacity 0.4s;
+        }
+
+        .toast-success {
+            background: #2ecc71;
+        }
+
+        .toast-warning {
+            background: #f39c12;
+        }
+
+        .toast-error {
+            background: #e74c3c;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Small quantity input */
+        .quantity-input {
+            width: 80px;
+            padding: 8px 12px;
+            border: 2px solid #e1e5eb;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Locations list in modal */
+        .locations-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #e1e5eb;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .location-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .location-item:last-child {
+            border-bottom: none;
+        }
+
+        .location-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Sales tracking */
+        .sales-summary {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #2ecc71;
+        }
+
+        /* Form group styles for login */
+        .form-group label i {
+            width: 20px;
+            color: #7f8c8d;
+        }
+
+        .form-group input {
+            padding: 12px 15px;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2ecc71;
+        }
+
+        /* Permission styles */
+        .permission-denied {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .permission-denied:hover {
+            background: #f8f9fa !important;
+            transform: none !important;
+        }
+
+        /* Role-based UI elements */
+        .admin-only {
+            border-left: 4px solid #e74c3c !important;
+        }
+        
+        .manager-only {
+            border-left: 4px solid #f39c12 !important;
+        }
+        
+        .cashier-only {
+            border-left: 4px solid #3498db !important;
+        }
+        
+        .stock-only {
+            border-left: 4px solid #9b59b6 !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+            
+            .summary-footer {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 20px;
+            }
+            
+            .footer-buttons {
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-stats {
+                display: none;
+            }
+            
+            .summary-stats {
+                gap: 15px;
+            }
+            
+            .summary-value {
+                font-size: 1.2rem;
+            }
+            
+            .footer-buttons {
+                flex-direction: column;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .user-profile {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page (Shows first) -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-shopping-cart"></i>
+                <h1>SmartStock Inventory</h1>
+                <p>Supermarket Management System</p>
+            </div>
+            
+            <div id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                </div>
+                
+       
+                
+                <button class="btn-primary" id="loginButton" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Login to System
+                </button>
+                
+                <div style="margin-top: 20px; color: #7f8c8d; font-size: 0.9rem;">
+                    <i class="fas fa-shield-alt"></i> Secure Authentication System
+                </div>
+            </div>
+            
+            <div id="loginError" class="alert alert-danger" style="display: none; margin-top: 15px;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorMessage">Invalid credentials</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Application (Hidden until login) -->
+    <div id="appContainer" style="display: none;">
+        <div class="container">
+            <!-- Header with User Info -->
+            <header>
+                <div class="logo">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div>
+                        <h1>SmartStock <span id="userGreeting">Inventory System</span></h1>
+                        <p id="storeInfo">Supermarket Inventory Management</p>
+                    </div>
+                </div>
+                
+                <div class="header-stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="totalProducts">0</div>
+                        <div class="stat-label">Total Products</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="expiringSoon">0</div>
+                        <div class="stat-label">Expiring Soon</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="todaySales">0</div>
+                        <div class="stat-label">Today's Sales</div>
+                    </div>
+                </div>
+                
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar" id="userAvatar">I</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userFullName">Loading...</div>
+                        <div class="user-store" id="userStoreDepartment">Store • Department</div>
+                    </div>
+                    <button id="logoutButton" class="action-btn delete-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Role-based Dashboard -->
+            <div class="controls" id="dashboardControls">
+                <h3><i class="fas fa-tachometer-alt"></i> Dashboard</h3>
+                <div id="quickActions" class="filters">
+                    <!-- Quick actions loaded based on role -->
+                </div>
+            </div>
+
+            <!-- Alert Bar -->
+            <div class="alert alert-info" id="alertBar">
+                <i class="fas fa-info-circle"></i>
+                <span id="alertText">Welcome to SmartStock Inventory System. Add your first product to get started.</span>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search products by name, ID, or location...">
+                </div>
+                <div class="filters">
+                    <select id="locationFilter">
+                        <option value="all">All Locations</option>
+                        <!-- Locations will be added dynamically -->
+                    </select>
+                    <select id="expiryFilter">
+                        <option value="all">All Expiry Dates</option>
+                        <option value="expired">Expired</option>
+                        <option value="week">Expiring in 7 days</option>
+                        <option value="month">Expiring in 30 days</option>
+                    </select>
+                    <button class="btn-primary" id="addProductBtn">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                    <button class="btn-warning" id="manageLocationsBtn">
+                        <i class="fas fa-map-marker-alt"></i> Manage Locations
+                    </button>
+                    <button class="btn-secondary" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-container">
+                <table id="inventoryTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="name">Name <i class="fas fa-sort"></i></th>
+                            <th class="sortable" data-sort="id">ID <i class="fas fa-sort"></i></th>
+                            <th class="sortable" data-sort="stock">Stock <i class="fas fa-sort"></i></th>
+                            <th class="sortable" data-sort="price">Price <i class="fas fa-sort"></i></th>
+                            <th class="sortable" data-sort="addedDate">Added Date <i class="fas fa-sort"></i></th>
+                            <th class="sortable" data-sort="location">Location <i class="fas fa-sort"></i></th>
+                            <th>Location Description</th>
+                            <th class="sortable" data-sort="expiry">Expiry Date <i class="fas fa-sort"></i></th>
+                            <th class="sortable" data-sort="daysLeft">Days Left <i class="fas fa-sort"></i></th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Table rows will be generated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Summary Footer -->
+            <div class="summary-footer">
+                <div class="summary-stats">
+                    <div class="summary-item">
+                        <span class="summary-value" id="summaryTotal">0</span>
+                        <span class="summary-label">Total Items</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-value" id="summaryValue">$0.00</span>
+                        <span class="summary-label">Total Value</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-value" id="summaryExpiring">0</span>
+                        <span class="summary-label">Expiring Soon</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-value" id="summaryLowStock">0</span>
+                        <span class="summary-label">Low Stock Items</span>
+                    </div>
+                </div>
+                <div class="footer-buttons">
+                    <div class="undo-section">
+                        <button class="undo-btn" id="undoBtn" disabled>
+                            <i class="fas fa-undo"></i> Undo Last Delete
+                        </button>
+                        <span id="undoText">Nothing to undo</span>
+                    </div>
+                    <button class="report-btn" id="submitReportBtn">
+                        <i class="fas fa-envelope"></i> Submit Daily Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Today's Sales Summary -->
+            <div class="sales-summary" id="salesSummary" style="display: none;">
+                <h3><i class="fas fa-chart-line"></i> Today's Sales Summary</h3>
+                <div id="salesDetails">No sales today yet.</div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Product Modal -->
+        <div class="modal-overlay" id="addProductModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-cube"></i> Add New Product</h2>
+                    <button class="close-modal" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Barcode scanner will auto-fill if product exists, otherwise fill details for new product.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="productId"><i class="fas fa-barcode"></i> Product ID / Barcode *</label>
+                        <input type="text" id="productId" placeholder="e.g., MILK001 or scan barcode" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productName"><i class="fas fa-tag"></i> Product Name *</label>
+                        <input type="text" id="productName" placeholder="e.g., Fresh Milk 1L" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice"><i class="fas fa-dollar-sign"></i> Price *</label>
+                        <input type="number" id="productPrice" placeholder="e.g., 2.99" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productStock"><i class="fas fa-boxes"></i> Stock Quantity *</label>
+                        <input type="number" id="productStock" placeholder="e.g., 45" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productExpiry"><i class="fas fa-calendar-times"></i> Expiry Date *</label>
+                        <input type="date" id="productExpiry" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productLocation"><i class="fas fa-map-marker-alt"></i> Location <span class="optional-note">(Optional)</span></label>
+                        <select id="productLocation">
+                            <option value="">Select Location</option>
+                            <!-- Locations will be added dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productLocationDesc"><i class="fas fa-info-circle"></i> Location Description <span class="optional-note">(Optional)</span></label>
+                        <textarea id="productLocationDesc" rows="2" placeholder="e.g., Aisle 2, Row 3, Shelf 4 (for more precise location within the main location)"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-secondary" id="cancelBtn">Cancel</button>
+                        <button class="btn-primary" id="saveProductBtn">Save Product</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div><i class="fas fa-info-circle"></i> Fields marked with * are required</div>
+                    <div id="formStatus"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Locations Modal -->
+        <div class="modal-overlay" id="locationsModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-map-marker-alt"></i> Manage Locations</h2>
+                    <button class="close-modal" id="closeLocationsModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Add, edit, or remove locations in your supermarket. These will appear in the location dropdown.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="newLocationName"><i class="fas fa-plus"></i> Add New Location</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="newLocationName" placeholder="e.g., Back Storage, Freezer Section">
+                            <button class="btn-primary" id="addLocationBtn" style="white-space: nowrap;">Add Location</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-list"></i> Current Locations</label>
+                        <div class="locations-list" id="locationsList">
+                            <!-- Locations will be added dynamically -->
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-secondary" id="closeLocationsBtn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sell Product Modal -->
+        <div class="modal-overlay" id="sellModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-cash-register"></i> Sell Product</h2>
+                    <button class="close-modal" id="closeSellModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="sellProductName"><i class="fas fa-tag"></i> Product</label>
+                        <input type="text" id="sellProductName" readonly style="background: #f8f9fa;">
+                    </div>
+                    <div class="form-group">
+                        <label for="sellProductStock"><i class="fas fa-boxes"></i> Current Stock</label>
+                        <input type="text" id="sellProductStock" readonly style="background: #f8f9fa;">
+                    </div>
+                    <div class="form-group">
+                        <label for="sellQuantity"><i class="fas fa-shopping-cart"></i> Quantity to Sell *</label>
+                        <input type="number" id="sellQuantity" min="1" value="1" class="quantity-input" required>
+                        <small style="color: #7f8c8d; display: block; margin-top: 5px;">Enter how many units were sold</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="sellTotal"><i class="fas fa-calculator"></i> Total Amount</label>
+                        <input type="text" id="sellTotal" readonly style="background: #f8f9fa; font-weight: bold;">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-secondary" id="cancelSellBtn">Cancel</button>
+                            <button class="btn-primary" id="confirmSellBtn">Confirm Sale</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Report Modal -->
+        <div class="modal-overlay" id="reportModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-envelope"></i> Daily Sales Report</h2>
+                    <button class="close-modal" id="closeReportModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>This will generate and send a daily sales report to the owner/manager.</span>
+                    </div>
+                    <div id="reportContent">
+                        <h3>Daily Sales Summary</h3>
+                        <p>Date: <span id="reportDate"></span></p>
+                        <div id="reportSummary">
+                            <!-- Report summary will be generated here -->
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-secondary" id="cancelReportBtn">Cancel</button>
+                        <button class="btn-primary" id="sendReportBtn">Send Report via Email</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div><i class="fas fa-info-circle"></i> Email functionality will be added in backend implementation</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Product added successfully!</span>
+        </div>
+    </div>
+
+    <script>
+        // Complete JavaScript with Authentication and Inventory Management
+        // API Base URL
+        const API_BASE = 'http://localhost:5000/api';
+        let currentUser = null;
+        let authToken = null;
+        
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const appContainer = document.getElementById('appContainer');
+        const loginButton = document.getElementById('loginButton');
+        const logoutButton = document.getElementById('logoutButton');
+        const loginUsername = document.getElementById('loginUsername');
+        const loginPassword = document.getElementById('loginPassword');
+        const loginError = document.getElementById('loginError');
+        const userProfile = document.getElementById('userProfile');
+        const userAvatar = document.getElementById('userAvatar');
+        const userFullName = document.getElementById('userFullName');
+        const userStoreDepartment = document.getElementById('userStoreDepartment');
+        const userGreeting = document.getElementById('userGreeting');
+        const storeInfo = document.getElementById('storeInfo');
+        const quickActions = document.getElementById('quickActions');
+        
+        // Inventory DOM Elements
+        const tableBody = document.getElementById('tableBody');
+        const searchInput = document.getElementById('searchInput');
+        const locationFilter = document.getElementById('locationFilter');
+        const expiryFilter = document.getElementById('expiryFilter');
+        const addProductBtn = document.getElementById('addProductBtn');
+        const manageLocationsBtn = document.getElementById('manageLocationsBtn');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const submitReportBtn = document.getElementById('submitReportBtn');
+        
+        // Modals
+        const addProductModal = document.getElementById('addProductModal');
+        const locationsModal = document.getElementById('locationsModal');
+        const sellModal = document.getElementById('sellModal');
+        const reportModal = document.getElementById('reportModal');
+        
+        // Close buttons
+        const closeModal = document.getElementById('closeModal');
+        const closeLocationsModal = document.getElementById('closeLocationsModal');
+        const closeSellModal = document.getElementById('closeSellModal');
+        const closeReportModal = document.getElementById('closeReportModal');
+        
+        // Cancel buttons
+        const cancelBtn = document.getElementById('cancelBtn');
+        const closeLocationsBtn = document.getElementById('closeLocationsBtn');
+        const cancelSellBtn = document.getElementById('cancelSellBtn');
+        const cancelReportBtn = document.getElementById('cancelReportBtn');
+        
+        // Action buttons
+        const saveProductBtn = document.getElementById('saveProductBtn');
+        const addLocationBtn = document.getElementById('addLocationBtn');
+        const confirmSellBtn = document.getElementById('confirmSellBtn');
+        const sendReportBtn = document.getElementById('sendReportBtn');
+        
+        // Undo section
+        const undoBtn = document.getElementById('undoBtn');
+        const undoText = document.getElementById('undoText');
+        
+        // Toast
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        // Form inputs
+        const productIdInput = document.getElementById('productId');
+        const productNameInput = document.getElementById('productName');
+        const productPriceInput = document.getElementById('productPrice');
+        const productStockInput = document.getElementById('productStock');
+        const productExpiryInput = document.getElementById('productExpiry');
+        const productLocationSelect = document.getElementById('productLocation');
+        const productLocationDescInput = document.getElementById('productLocationDesc');
+        
+        // Sell modal inputs
+        const sellProductName = document.getElementById('sellProductName');
+        const sellProductStock = document.getElementById('sellProductStock');
+        const sellQuantity = document.getElementById('sellQuantity');
+        const sellTotal = document.getElementById('sellTotal');
+        
+        // Locations
+        const newLocationName = document.getElementById('newLocationName');
+        const locationsList = document.getElementById('locationsList');
+        
+        // Stats elements
+        const totalProducts = document.getElementById('totalProducts');
+        const expiringSoon = document.getElementById('expiringSoon');
+        const todaySalesElement = document.getElementById('todaySales');
+        const summaryTotal = document.getElementById('summaryTotal');
+        const summaryValue = document.getElementById('summaryValue');
+        const summaryExpiring = document.getElementById('summaryExpiring');
+        const summaryLowStock = document.getElementById('summaryLowStock');
+        const alertText = document.getElementById('alertText');
+        const salesSummary = document.getElementById('salesSummary');
+        const salesDetails = document.getElementById('salesDetails');
+        
+        // Initialize data structures
+        let inventory = [];
+        let undoStack = [];
+        let currentSort = { column: 'name', direction: 'asc' };
+        let locations = ['Aisle 1', 'Aisle 2', 'Aisle 3', 'Freezer', 'Back Storage'];
+        let todaySales = [];
+        let editingProductId = null;
+        let sellingProductId = null;
+
+        // Check if already logged in (from localStorage)
+        function checkExistingLogin() {
+            const savedToken = localStorage.getItem('inventory_token');
+            const savedUser = localStorage.getItem('inventory_user');
+            
+            if (savedToken && savedUser) {
+                // Validate token
+                validateToken(savedToken, JSON.parse(savedUser));
+            }
+        }
+        
+        // Login function
+        async function login(username, password) {
+            try {
+                // Demo user validation (replace with actual API call)
+                const demoUsers = {
+                    'admin_ibrahim': { 
+                        password: 'admin123', 
+                        user: { 
+                            id: 1, 
+                            name: 'Ibrahim Ahmed', 
+                            username: 'admin_ibrahim', 
+                            role: 'admin', 
+                            store: 'Main Branch', 
+                            department: 'Management',
+                            permissions: ['all']
+                        } 
+                    },
+                    'manager_ali': { 
+                        password: 'manager123', 
+                        user: { 
+                            id: 2, 
+                            name: 'Ali Mohammed', 
+                            username: 'manager_ali', 
+                            role: 'manager', 
+                            store: 'Main Branch', 
+                            department: 'Sales',
+                            permissions: ['add_products', 'edit_products', 'view_reports', 'sell_products']
+                        } 
+                    },
+                    'cashier_ahmed': { 
+                        password: 'cashier123', 
+                        user: { 
+                            id: 3, 
+                            name: 'Ahmed Hassan', 
+                            username: 'cashier_ahmed', 
+                            role: 'cashier', 
+                            store: 'Main Branch', 
+                            department: 'Sales',
+                            permissions: ['sell_products', 'view_products']
+                        } 
+                    },
+                    'stock_sara': { 
+                        password: 'stock123', 
+                        user: { 
+                            id: 4, 
+                            name: 'Sara Khalid', 
+                            username: 'stock_sara', 
+                            role: 'stock_clerk', 
+                            store: 'Main Branch', 
+                            department: 'Warehouse',
+                            permissions: ['add_products', 'edit_products', 'view_products']
+                        } 
+                    }
+                };
+                
+                if (demoUsers[username] && demoUsers[username].password === password) {
+                    // Save token and user info
+                    authToken = `demo_token_${username}`;
+                    currentUser = demoUsers[username].user;
+                    
+                    localStorage.setItem('inventory_token', authToken);
+                    localStorage.setItem('inventory_user', JSON.stringify(currentUser));
+                    
+                    // Switch to app view
+                    showAppView();
+                    
+                    // Initialize app with user data
+                    initializeApp();
+                    showToast(`Welcome back, ${currentUser.name}!`, "success");
+                } else {
+                    showLoginError('Invalid username or password');
+                }
+            } catch (error) {
+                showLoginError('Login error. Please try again.');
+                console.error('Login error:', error);
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            // Clear local storage
+            localStorage.removeItem('inventory_token');
+            localStorage.removeItem('inventory_user');
+            
+            // Reset state
+            authToken = null;
+            currentUser = null;
+            
+            // Show login page
+            showLoginView();
+            
+            // Clear form
+            loginUsername.value = '';
+            loginPassword.value = '';
+            
+            showToast('Logged out successfully', 'success');
+        }
+        
+        // Validate token on server
+        async function validateToken(token, user) {
+            // For demo, just accept the token
+            authToken = token;
+            currentUser = user;
+            showAppView();
+            initializeApp();
+        }
+        
+        // Show login view
+        function showLoginView() {
+            loginPage.style.display = 'flex';
+            appContainer.style.display = 'none';
+        }
+        
+        // Show app view
+        function showAppView() {
+            loginPage.style.display = 'none';
+            appContainer.style.display = 'block';
+        }
+        
+        // Show login error
+        function showLoginError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            loginError.style.display = 'flex';
+            
+            setTimeout(() => {
+                loginError.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Initialize app with user data
+        function initializeApp() {
+            if (!currentUser) return;
+            
+            // Update UI with user info
+            userFullName.textContent = currentUser.name;
+            userAvatar.textContent = currentUser.name.charAt(0);
+            userStoreDepartment.textContent = `${currentUser.store} • ${currentUser.department}`;
+            userGreeting.textContent = `Welcome, ${currentUser.name.split(' ')[0]}`;
+            storeInfo.textContent = `${currentUser.store} Inventory Management`;
+            
+            // Update avatar color based on role
+            updateAvatarByRole(currentUser.role);
+            
+            // Update UI based on permissions
+            updateUIForPermissions(currentUser.permissions, currentUser.role);
+            
+            // Load quick actions based on role
+            loadQuickActions(currentUser.role);
+            
+            // Load initial data
+            loadInitialData();
+            updateStats();
+        }
+        
+        // Update avatar color based on role
+        function updateAvatarByRole(role) {
+            const colors = {
+                'admin': '#e74c3c',
+                'manager': '#f39c12',
+                'cashier': '#3498db',
+                'stock_clerk': '#9b59b6',
+                'accountant': '#1abc9c'
+            };
+            
+            userAvatar.style.background = `linear-gradient(135deg, ${colors[role] || '#2ecc71'}, ${colors[role] ? darkenColor(colors[role]) : '#27ae60'})`;
+        }
+        
+        function darkenColor(color) {
+            // Simple color darkening for gradient
+            return color.replace(')', ', 0.8)').replace('rgb', 'rgba').replace('#', '');
+        }
+        
+        // Update UI elements based on permissions
+        function updateUIForPermissions(permissions, role) {
+            // Add role badge to header
+            const roleBadge = document.createElement('span');
+            roleBadge.className = `user-role-badge`;
+            roleBadge.textContent = role.toUpperCase().replace('_', ' ');
+            userFullName.parentNode.appendChild(roleBadge);
+            
+            // Example: Disable delete button if no delete permission
+            const deleteButtons = document.querySelectorAll('.delete-btn-table');
+            const addButtons = document.querySelectorAll('#addProductBtn, .btn-primary');
+            const reportButtons = document.querySelectorAll('#submitReportBtn, .report-btn');
+            
+            // Check delete permission
+            if (!permissions.includes('delete_products') && !permissions.includes('all') && role !== 'admin') {
+                deleteButtons.forEach(btn => {
+                    btn.classList.add('permission-denied');
+                    btn.title = 'Permission denied: Delete products';
+                    btn.onclick = null;
+                });
+            }
+            
+            // Check add permission
+            if (!permissions.includes('add_products') && !permissions.includes('all')) {
+                addButtons.forEach(btn => {
+                    if (btn.id === 'addProductBtn') {
+                        btn.classList.add('permission-denied');
+                        btn.title = 'Permission denied: Add products';
+                        btn.onclick = null;
+                    }
+                });
+            }
+            
+            // Check report permission
+            if (!permissions.includes('view_reports') && !permissions.includes('all')) {
+                reportButtons.forEach(btn => {
+                    btn.classList.add('permission-denied');
+                    btn.title = 'Permission denied: View reports';
+                    btn.onclick = null;
+                });
+            }
+        }
+        
+        // Load quick actions based on role
+        function loadQuickActions(role) {
+            const actions = {
+                'admin': [
+                    { name: 'Manage Staff', icon: 'users', action: 'manageStaff' },
+                    { name: 'View Reports', icon: 'chart-bar', action: 'viewReports' },
+                    { name: 'Full Inventory', icon: 'boxes', action: 'viewInventory' },
+                    { name: 'System Settings', icon: 'cog', action: 'settings' }
+                ],
+                'manager': [
+                    { name: 'View Inventory', icon: 'boxes', action: 'viewInventory' },
+                    { name: 'Sales Report', icon: 'chart-line', action: 'viewReports' },
+                    { name: 'Add Products', icon: 'plus-circle', action: 'addProduct' },
+                    { name: 'Expiry Alerts', icon: 'exclamation-triangle', action: 'viewExpiry' }
+                ],
+                'cashier': [
+                    { name: 'Sell Products', icon: 'cash-register', action: 'sellProduct' },
+                    { name: 'Search Products', icon: 'search', action: 'focusSearch' },
+                    { name: 'Quick View', icon: 'eye', action: 'quickView' },
+                    { name: 'Today\'s Sales', icon: 'chart-pie', action: 'todaySales' }
+                ],
+                'stock_clerk': [
+                    { name: 'Add Products', icon: 'plus-circle', action: 'addProduct' },
+                    { name: 'View Stock', icon: 'boxes', action: 'viewInventory' },
+                    { name: 'Restock', icon: 'truck-loading', action: 'restock' },
+                    { name: 'Expiry Check', icon: 'calendar-check', action: 'viewExpiry' }
+                ]
+            };
+            
+            quickActions.innerHTML = '';
+            const roleActions = actions[role] || [];
+            
+            roleActions.forEach(action => {
+                const button = document.createElement('button');
+                button.className = 'btn-secondary';
+                button.innerHTML = `<i class="fas fa-${action.icon}"></i> ${action.name}`;
+                button.onclick = () => handleQuickAction(action.action);
+                quickActions.appendChild(button);
+            });
+        }
+        
+        // Handle quick actions
+        function handleQuickAction(action) {
+            switch(action) {
+                case 'viewInventory':
+                    loadProducts();
+                    break;
+                case 'addProduct':
+                    addProduct();
+                    break;
+                case 'sellProduct':
+                    // Open sell modal for first product
+                    if (inventory.length > 0) {
+                        sellProduct(inventory[0].id);
+                    }
+                    break;
+                case 'viewReports':
+                    showDailyReport();
+                    break;
+                case 'manageStaff':
+                    alert('Staff management coming soon!');
+                    break;
+                case 'focusSearch':
+                    searchInput.focus();
+                    break;
+                case 'quickView':
+                    filterProducts();
+                    break;
+                case 'todaySales':
+                    salesSummary.scrollIntoView({ behavior: 'smooth' });
+                    break;
+                default:
+                    console.log('Action:', action);
+            }
+        }
+        
+        // Load initial data
+        function loadInitialData() {
+            // Initialize with tomorrow's date for expiry input
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            productExpiryInput.min = tomorrow.toISOString().split('T')[0];
+            
+            // Update location dropdowns
+            updateLocationDropdowns();
+            
+            // Load sample data for demo
+            loadSampleData();
+            
+            // Initial render
+            renderTable();
+            updateUndoButton();
+            
+            // Initialize event listeners for inventory
+            initInventoryEvents();
+        }
+        
+        // Load sample data for demo
+        function loadSampleData() {
+            inventory = [
+                {
+                    id: 'MILK001',
+                    name: 'Fresh Milk 1L',
+                    icon: 'fa-wine-bottle',
+                    stock: 45,
+                    price: 2.99,
+                    addedDate: '2023-10-15',
+                    location: 'Aisle 1',
+                    locationDesc: 'Dairy section, middle shelf',
+                    expiryDate: '2023-11-30',
+                    category: 'dairy'
+                },
+                {
+                    id: 'BREAD001',
+                    name: 'Whole Wheat Bread',
+                    icon: 'fa-bread-slice',
+                    stock: 32,
+                    price: 1.99,
+                    addedDate: '2023-10-20',
+                    location: 'Aisle 2',
+                    locationDesc: 'Bakery aisle, top shelf',
+                    expiryDate: '2023-10-28',
+                    category: 'bakery'
+                },
+                {
+                    id: 'EGG001',
+                    name: 'Large Eggs (12)',
+                    icon: 'fa-egg',
+                    stock: 8,
+                    price: 3.49,
+                    addedDate: '2023-10-18',
+                    location: 'Aisle 1',
+                    locationDesc: 'Refrigerated section',
+                    expiryDate: '2023-11-15',
+                    category: 'dairy'
+                },
+                {
+                    id: 'RICE001',
+                    name: 'Basmati Rice 5kg',
+                    icon: 'fa-wheat-alt',
+                    stock: 15,
+                    price: 8.99,
+                    addedDate: '2023-10-10',
+                    location: 'Aisle 3',
+                    locationDesc: 'Grains section, bottom shelf',
+                    expiryDate: '2024-10-10',
+                    category: 'grains'
+                },
+                {
+                    id: 'CHOC001',
+                    name: 'Dark Chocolate 100g',
+                    icon: 'fa-candy-cane',
+                    stock: 25,
+                    price: 2.49,
+                    addedDate: '2023-10-05',
+                    location: 'Aisle 2',
+                    locationDesc: 'Confectionery, near checkout',
+                    expiryDate: '2024-05-15',
+                    category: 'confectionery'
+                }
+            ];
+        }
+
+        // Calculate days left until expiry
+        function getDaysLeft(expiryDate) {
+            const today = new Date();
+            const expiry = new Date(expiryDate);
+            const diffTime = expiry - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        }
+
+        // Get status class based on days left
+        function getDaysLeftClass(daysLeft) {
+            if (daysLeft < 0) return "days-expired";
+            if (daysLeft <= 3) return "days-danger";
+            if (daysLeft <= 7) return "days-warning";
+            return "days-safe";
+        }
+
+        // Get status text based on days left
+        function getDaysLeftText(daysLeft) {
+            if (daysLeft < 0) return "EXPIRED";
+            if (daysLeft === 0) return "Today";
+            if (daysLeft === 1) return "1 day";
+            return `${daysLeft} days`;
+        }
+
+        // Format date to readable string
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Calculate total inventory value
+        function calculateTotalValue() {
+            return inventory.reduce((total, product) => {
+                return total + (product.price * product.stock);
+            }, 0);
+        }
+
+        // Count expiring soon items (less than 7 days)
+        function countExpiringSoon() {
+            return inventory.filter(product => {
+                const daysLeft = getDaysLeft(product.expiryDate);
+                return daysLeft <= 7 && daysLeft >= 0;
+            }).length;
+        }
+
+        // Count low stock items (less than 10 units)
+        function countLowStock() {
+            return inventory.filter(product => product.stock < 10).length;
+        }
+
+        // Calculate today's total sales
+        function calculateTodaySales() {
+            return todaySales.reduce((total, sale) => total + (sale.price * sale.quantity), 0);
+        }
+
+        // Update all stats
+        function updateStats() {
+            const totalValue = calculateTotalValue();
+            const expiringCount = countExpiringSoon();
+            const lowStockCount = countLowStock();
+            const todaySalesTotal = calculateTodaySales();
+            
+            totalProducts.textContent = inventory.length;
+            expiringSoon.textContent = expiringCount;
+            todaySalesElement.textContent = `$${todaySalesTotal.toFixed(2)}`;
+            
+            summaryTotal.textContent = inventory.length;
+            summaryValue.textContent = `$${totalValue.toFixed(2)}`;
+            summaryExpiring.textContent = expiringCount;
+            summaryLowStock.textContent = lowStockCount;
+            
+            // Update alert text
+            if (inventory.length === 0) {
+                alertText.textContent = "Welcome to SmartStock Inventory System. Add your first product to get started.";
+            } else if (expiringCount > 0) {
+                alertText.textContent = `${expiringCount} items are expiring in the next 7 days. Check the "Days Left" column.`;
+            } else if (lowStockCount > 0) {
+                alertText.textContent = `${lowStockCount} items are low on stock. Consider restocking soon.`;
+            } else {
+                alertText.textContent = "Inventory is up to date. No items expiring in the next 7 days.";
+            }
+            
+            // Show/hide sales summary
+            if (todaySales.length > 0) {
+                salesSummary.style.display = 'block';
+                let salesHtml = '<ul>';
+                todaySales.forEach(sale => {
+                    salesHtml += `<li>${sale.name}: ${sale.quantity} × $${sale.price.toFixed(2)} = $${(sale.quantity * sale.price).toFixed(2)}</li>`;
+                });
+                salesHtml += `<li><strong>Total Sales: $${todaySalesTotal.toFixed(2)}</strong></li>`;
+                salesHtml += '</ul>';
+                salesDetails.innerHTML = salesHtml;
+            } else {
+                salesSummary.style.display = 'none';
+            }
+        }
+
+        // Show toast notification
+        function showToast(message, type = "success") {
+            toastMessage.textContent = message;
+            toast.className = `toast toast-${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Update location dropdowns
+        function updateLocationDropdowns() {
+            // Update location filter
+            locationFilter.innerHTML = '<option value="all">All Locations</option>';
+            locations.forEach(location => {
+                locationFilter.innerHTML += `<option value="${location}">${location}</option>`;
+            });
+            
+            // Update product location select
+            productLocationSelect.innerHTML = '<option value="">Select Location</option>';
+            locations.forEach(location => {
+                productLocationSelect.innerHTML += `<option value="${location}">${location}</option>`;
+            });
+            
+            // Update locations list in manage modal
+            locationsList.innerHTML = '';
+            locations.forEach((location, index) => {
+                const locationItem = document.createElement('div');
+                locationItem.className = 'location-item';
+                locationItem.innerHTML = `
+                    <span>${location}</span>
+                    <div class="location-actions">
+                        <button onclick="editLocation(${index})" style="background: #3498db; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="removeLocation(${index})" style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                locationsList.appendChild(locationItem);
+            });
+        }
+
+        // Add new location
+        function addLocation() {
+            const locationName = newLocationName.value.trim();
+            if (locationName && !locations.includes(locationName)) {
+                locations.push(locationName);
+                updateLocationDropdowns();
+                newLocationName.value = '';
+                showToast(`Location "${locationName}" added`, "success");
+            } else if (locations.includes(locationName)) {
+                showToast("Location already exists", "error");
+            }
+        }
+
+        // Edit location
+        function editLocation(index) {
+            const newName = prompt("Edit location name:", locations[index]);
+            if (newName && newName.trim()) {
+                const oldName = locations[index];
+                locations[index] = newName.trim();
+                
+                // Update all products with this location
+                inventory.forEach(product => {
+                    if (product.location === oldName) {
+                        product.location = newName.trim();
+                    }
+                });
+                
+                updateLocationDropdowns();
+                renderTable();
+                showToast(`Location updated to "${newName}"`, "success");
+            }
+        }
+
+        // Remove location
+        function removeLocation(index) {
+            if (confirm(`Are you sure you want to remove location "${locations[index]}"?`)) {
+                const removedLocation = locations.splice(index, 1)[0];
+                updateLocationDropdowns();
+                
+                // Set location to empty for products with this location
+                inventory.forEach(product => {
+                    if (product.location === removedLocation) {
+                        product.location = '';
+                    }
+                });
+                
+                renderTable();
+                showToast(`Location "${removedLocation}" removed`, "success");
+            }
+        }
+
+        // Render table rows
+        function renderTable(data = inventory) {
+            tableBody.innerHTML = '';
+            
+            if (data.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="10" style="text-align: center; padding: 40px; color: #7f8c8d;">
+                            <i class="fas fa-box-open" style="font-size: 3rem; margin-bottom: 20px; display: block;"></i>
+                            <h3>No products found</h3>
+                            <p>Add your first product using the "Add Product" button</p>
+                        </td>
+                    </tr>
+                `;
+                updateStats();
+                return;
+            }
+            
+            data.forEach(product => {
+                const daysLeft = getDaysLeft(product.expiryDate);
+                const daysLeftClass = getDaysLeftClass(daysLeft);
+                const daysLeftText = getDaysLeftText(daysLeft);
+                
+                const row = document.createElement('tr');
+                
+                // Add class based on status
+                if (daysLeft < 0) row.classList.add('expired');
+                else if (daysLeft <= 7) row.classList.add('expiring-soon');
+                
+                if (product.stock < 10) row.classList.add('low-stock');
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="product-name">
+                            <div class="product-icon">
+                                <i class="fas ${product.icon}"></i>
+                            </div>
+                            ${product.name}
+                        </div>
+                    </td>
+                    <td><span class="product-id">${product.id}</span></td>
+                    <td class="stock-cell ${product.stock < 10 ? 'stock-low' : 'stock-normal'}">
+                        ${product.stock} ${product.stock < 10 ? '<i class="fas fa-exclamation-circle"></i>' : ''}
+                    </td>
+                    <td class="price-cell">
+                        $${product.price.toFixed(2)}
+                    </td>
+                    <td>${formatDate(product.addedDate)}</td>
+                    <td class="location-cell">
+                        <i class="fas fa-map-marker-alt location-icon"></i>
+                        ${product.location || 'Not assigned'}
+                    </td>
+                    <td class="location-desc-cell">
+                        ${product.locationDesc || '-'}
+                    </td>
+                    <td class="expiry-cell">${formatDate(product.expiryDate)}</td>
+                    <td>
+                        <span class="days-left ${daysLeftClass}">${daysLeftText}</span>
+                    </td>
+                    <td>
+                        <div class="actions-cell">
+                            <button class="action-btn edit-btn" onclick="editProduct('${product.id}')" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn sell-btn" onclick="sellProduct('${product.id}')" title="Sell" ${product.stock < 1 ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
+                                <i class="fas fa-cash-register"></i>
+                            </button>
+                            <button class="action-btn delete-btn-table" onclick="deleteProduct('${product.id}')" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            updateStats();
+        }
+
+        // Filter products based on search and filters
+        function filterProducts() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const location = locationFilter.value;
+            const expiry = expiryFilter.value;
+            
+            let filtered = inventory.filter(product => {
+                // Search filter
+                const matchesSearch = searchTerm === '' || 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    product.id.toLowerCase().includes(searchTerm) ||
+                    (product.location && product.location.toLowerCase().includes(searchTerm));
+                
+                // Location filter
+                const matchesLocation = location === 'all' || 
+                    (location === '' && !product.location) ||
+                    product.location === location;
+                
+                // Expiry filter
+                const daysLeft = getDaysLeft(product.expiryDate);
+                let matchesExpiry = true;
+                if (expiry === 'expired') matchesExpiry = daysLeft < 0;
+                else if (expiry === 'week') matchesExpiry = daysLeft <= 7 && daysLeft >= 0;
+                else if (expiry === 'month') matchesExpiry = daysLeft <= 30 && daysLeft >= 0;
+                
+                return matchesSearch && matchesLocation && matchesExpiry;
+            });
+            
+            // Sort filtered results
+            sortProducts(filtered, currentSort.column, currentSort.direction);
+            renderTable(filtered);
+        }
+
+        // Sort products
+        function sortProducts(data, column, direction) {
+            return data.sort((a, b) => {
+                let aValue, bValue;
+                
+                switch(column) {
+                    case 'name':
+                        aValue = a.name.toLowerCase();
+                        bValue = b.name.toLowerCase();
+                        break;
+                    case 'id':
+                        aValue = a.id.toLowerCase();
+                        bValue = b.id.toLowerCase();
+                        break;
+                    case 'stock':
+                        aValue = a.stock;
+                        bValue = b.stock;
+                        break;
+                    case 'price':
+                        aValue = a.price;
+                        bValue = b.price;
+                        break;
+                    case 'addedDate':
+                        aValue = new Date(a.addedDate);
+                        bValue = new Date(b.addedDate);
+                        break;
+                    case 'location':
+                        aValue = a.location || '';
+                        bValue = b.location || '';
+                        break;
+                    case 'expiry':
+                        aValue = new Date(a.expiryDate);
+                        bValue = new Date(b.expiryDate);
+                        break;
+                    case 'daysLeft':
+                        aValue = getDaysLeft(a.expiryDate);
+                        bValue = getDaysLeft(b.expiryDate);
+                        break;
+                    default:
+                        aValue = a.name.toLowerCase();
+                        bValue = b.name.toLowerCase();
+                }
+                
+                if (direction === 'asc') {
+                    return aValue > bValue ? 1 : -1;
+                } else {
+                    return aValue < bValue ? 1 : -1;
+                }
+            });
+        }
+
+        // Delete product (moves to undo stack)
+        function deleteProduct(productId) {
+            // Check permissions
+            if (currentUser && !currentUser.permissions.includes('all') && 
+                !currentUser.permissions.includes('delete_products') && 
+                currentUser.role !== 'admin') {
+                showToast('Permission denied: Cannot delete products', 'error');
+                return;
+            }
+            
+            const productIndex = inventory.findIndex(p => p.id === productId);
+            
+            if (productIndex !== -1) {
+                const deletedProduct = inventory[productIndex];
+                
+                // Push to undo stack
+                undoStack.push({...deletedProduct, deletedAt: new Date().toISOString()});
+                
+                // Remove from inventory
+                inventory.splice(productIndex, 1);
+                
+                // Update UI
+                renderTable();
+                updateUndoButton();
+                
+                showToast(`Deleted ${deletedProduct.name}`, "error");
+            }
+        }
+
+        // Undo last delete
+        function undoDelete() {
+            if (undoStack.length > 0) {
+                const restoredProduct = undoStack.pop();
+                // Remove deletedAt property before restoring
+                delete restoredProduct.deletedAt;
+                inventory.push(restoredProduct);
+                renderTable();
+                updateUndoButton();
+                showToast(`Restored ${restoredProduct.name}`, "success");
+            }
+        }
+
+        // Update undo button state
+        function updateUndoButton() {
+            if (undoStack.length > 0) {
+                undoBtn.disabled = false;
+                undoText.textContent = `${undoStack.length} item(s) can be restored`;
+            } else {
+                undoBtn.disabled = true;
+                undoText.textContent = "Nothing to undo";
+            }
+        }
+
+        // Edit product
+        function editProduct(productId) {
+            // Check permissions
+            if (currentUser && !currentUser.permissions.includes('all') && 
+                !currentUser.permissions.includes('edit_products') && 
+                currentUser.role !== 'admin') {
+                showToast('Permission denied: Cannot edit products', 'error');
+                return;
+            }
+            
+            const product = inventory.find(p => p.id === productId);
+            if (product) {
+                editingProductId = productId;
+                
+                // Pre-fill the modal with product data
+                productIdInput.value = product.id;
+                productNameInput.value = product.name;
+                productPriceInput.value = product.price;
+                productStockInput.value = product.stock;
+                productExpiryInput.value = product.expiryDate;
+                productLocationSelect.value = product.location || '';
+                productLocationDescInput.value = product.locationDesc || '';
+                
+                // Change modal title
+                document.querySelector('#addProductModal .modal-header h2').innerHTML = '<i class="fas fa-edit"></i> Edit Product';
+                
+                // Show modal
+                addProductModal.style.display = 'flex';
+            }
+        }
+
+        // Sell product
+        function sellProduct(productId) {
+            // Check permissions
+            if (currentUser && !currentUser.permissions.includes('all') && 
+                !currentUser.permissions.includes('sell_products') && 
+                currentUser.role !== 'admin' && currentUser.role !== 'cashier') {
+                showToast('Permission denied: Cannot sell products', 'error');
+                return;
+            }
+            
+            const product = inventory.find(p => p.id === productId);
+            if (product && product.stock > 0) {
+                sellingProductId = productId;
+                sellProductName.value = product.name;
+                sellProductStock.value = product.stock;
+                sellQuantity.max = product.stock;
+                sellQuantity.value = 1;
+                updateSellTotal();
+                
+                // Show modal
+                sellModal.style.display = 'flex';
+            } else {
+                showToast("This product is out of stock", "error");
+            }
+        }
+
+        // Update sell total when quantity changes
+        function updateSellTotal() {
+            const product = inventory.find(p => p.id === sellingProductId);
+            if (product) {
+                const quantity = parseInt(sellQuantity.value) || 1;
+                const total = quantity * product.price;
+                sellTotal.value = `$${total.toFixed(2)}`;
+            }
+        }
+
+        // Confirm sale
+        function confirmSale() {
+            const product = inventory.find(p => p.id === sellingProductId);
+            if (product) {
+                const quantity = parseInt(sellQuantity.value) || 1;
+                
+                if (quantity < 1) {
+                    showToast("Quantity must be at least 1", "error");
+                    return;
+                }
+                
+                if (quantity > product.stock) {
+                    showToast(`Only ${product.stock} units available`, "error");
+                    return;
+                }
+                
+                // Reduce stock
+                product.stock -= quantity;
+                
+                // Record sale
+                todaySales.push({
+                    productId: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: quantity,
+                    soldAt: new Date().toISOString()
+                });
+                
+                // Update UI
+                renderTable();
+                sellModal.style.display = 'none';
+                sellingProductId = null;
+                
+                showToast(`Sold ${quantity} ${product.name}(s)`, "success");
+            }
+        }
+
+        // Show daily report
+        function showDailyReport() {
+            // Check permissions
+            if (currentUser && !currentUser.permissions.includes('all') && 
+                !currentUser.permissions.includes('view_reports') && 
+                currentUser.role !== 'admin' && currentUser.role !== 'manager') {
+                showToast('Permission denied: Cannot view reports', 'error');
+                return;
+            }
+            
+            const today = new Date().toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('reportDate').textContent = today;
+            
+            let reportHtml = '';
+            if (todaySales.length === 0) {
+                reportHtml = '<p>No sales recorded today.</p>';
+            } else {
+                reportHtml = '<table style="width: 100%; border-collapse: collapse; margin: 15px 0;">';
+                reportHtml += '<tr><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th></tr>';
+                todaySales.forEach(sale => {
+                    reportHtml += `<tr>
+                        <td>${sale.name}</td>
+                        <td>${sale.quantity}</td>
+                        <td>$${sale.price.toFixed(2)}</td>
+                        <td>$${(sale.quantity * sale.price).toFixed(2)}</td>
+                    </tr>`;
+                });
+                reportHtml += `<tr style="font-weight: bold; border-top: 2px solid #333;">
+                    <td colspan="3">Total Sales</td>
+                    <td>$${calculateTodaySales().toFixed(2)}</td>
+                </tr>`;
+                reportHtml += '</table>';
+            }
+            
+            document.getElementById('reportSummary').innerHTML = reportHtml;
+            reportModal.style.display = 'flex';
+        }
+
+        // Add new product
+        function addProduct() {
+            // Check permissions
+            if (currentUser && !currentUser.permissions.includes('all') && 
+                !currentUser.permissions.includes('add_products') && 
+                currentUser.role !== 'admin') {
+                showToast('Permission denied: Cannot add products', 'error');
+                return;
+            }
+            
+            editingProductId = null;
+            
+            // Reset form
+            productIdInput.value = '';
+            productNameInput.value = '';
+            productPriceInput.value = '';
+            productStockInput.value = '';
+            
+            // Set expiry to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            productExpiryInput.value = tomorrow.toISOString().split('T')[0];
+            
+            productLocationSelect.value = '';
+            productLocationDescInput.value = '';
+            
+            // Change modal title
+            document.querySelector('#addProductModal .modal-header h2').innerHTML = '<i class="fas fa-cube"></i> Add New Product';
+            
+            // Show modal
+            addProductModal.style.display = 'flex';
+            productIdInput.focus();
+        }
+
+        // Save product (both new and edit)
+        function saveProduct() {
+            // Check permissions
+            if (currentUser && !currentUser.permissions.includes('all') && 
+                !currentUser.permissions.includes('add_products') && 
+                currentUser.role !== 'admin') {
+                showToast('Permission denied: Cannot save products', 'error');
+                return;
+            }
+            
+            const id = productIdInput.value.trim();
+            const name = productNameInput.value.trim();
+            const price = parseFloat(productPriceInput.value);
+            const stock = parseInt(productStockInput.value);
+            const expiry = productExpiryInput.value;
+            const location = productLocationSelect.value;
+            const locationDesc = productLocationDescInput.value.trim();
+            
+            // Validation
+            if (!id || !name || isNaN(price) || isNaN(stock) || !expiry) {
+                showToast("Please fill all required fields correctly", "error");
+                return;
+            }
+            
+            if (price < 0 || stock < 0) {
+                showToast("Price and stock cannot be negative", "error");
+                return;
+            }
+            
+            // Check if editing existing product
+            const existingIndex = inventory.findIndex(p => p.id === id);
+            
+            if (existingIndex !== -1 && editingProductId === id) {
+                // Update existing product
+                inventory[existingIndex].name = name;
+                inventory[existingIndex].price = price;
+                inventory[existingIndex].stock = stock;
+                inventory[existingIndex].expiryDate = expiry;
+                inventory[existingIndex].location = location || null;
+                inventory[existingIndex].locationDesc = locationDesc || null;
+                
+                showToast(`Updated ${name}`, "success");
+            } else if (existingIndex !== -1 && editingProductId !== id) {
+                showToast(`Product ID "${id}" already exists`, "error");
+                return;
+            } else {
+                // Add new product
+                const newProduct = {
+                    id,
+                    name,
+                    icon: getIconForCategory(name),
+                    stock,
+                    price,
+                    addedDate: new Date().toISOString().split('T')[0],
+                    location: location || null,
+                    locationDesc: locationDesc || null,
+                    expiryDate: expiry,
+                    category: getCategory(name),
+                    lowStock: stock < 10
+                };
+                
+                inventory.push(newProduct);
+                showToast(`Added ${name}`, "success");
+            }
+            
+            // Close modal and refresh
+            addProductModal.style.display = 'none';
+            editingProductId = null;
+            renderTable();
+        }
+
+        // Get icon based on product category
+        function getIconForCategory(productName) {
+            const name = productName.toLowerCase();
+            if (name.includes('milk') || name.includes('cheese') || name.includes('yogurt')) return 'fa-wine-bottle';
+            if (name.includes('bread') || name.includes('bun') || name.includes('roll')) return 'fa-bread-slice';
+            if (name.includes('egg')) return 'fa-egg';
+            if (name.includes('rice') || name.includes('pasta') || name.includes('flour')) return 'fa-wheat-alt';
+            if (name.includes('chocolate') || name.includes('sweet') || name.includes('candy')) return 'fa-candy-cane';
+            if (name.includes('oil') || name.includes('vinegar') || name.includes('sauce')) return 'fa-oil-can';
+            if (name.includes('fruit') || name.includes('vegetable')) return 'fa-apple-alt';
+            if (name.includes('meat') || name.includes('chicken') || name.includes('fish')) return 'fa-drumstick-bite';
+            return 'fa-cube';
+        }
+
+        // Get category based on product name
+        function getCategory(productName) {
+            const name = productName.toLowerCase();
+            if (name.includes('milk') || name.includes('cheese') || name.includes('yogurt')) return 'dairy';
+            if (name.includes('bread') || name.includes('bun') || name.includes('roll')) return 'bakery';
+            if (name.includes('egg')) return 'dairy';
+            if (name.includes('rice') || name.includes('pasta') || name.includes('flour')) return 'grains';
+            if (name.includes('chocolate') || name.includes('sweet') || name.includes('candy')) return 'confectionery';
+            if (name.includes('oil') || name.includes('vinegar') || name.includes('sauce')) return 'cooking';
+            return 'other';
+        }
+
+        // Initialize event listeners for inventory
+        function initInventoryEvents() {
+            // Search and filter events
+            searchInput.addEventListener('input', filterProducts);
+            locationFilter.addEventListener('change', filterProducts);
+            expiryFilter.addEventListener('change', filterProducts);
+            
+            // Button events
+            addProductBtn.addEventListener('click', addProduct);
+            manageLocationsBtn.addEventListener('click', () => {
+                locationsModal.style.display = 'flex';
+            });
+            refreshBtn.addEventListener('click', () => {
+                renderTable();
+                showToast("Inventory refreshed", "success");
+            });
+            submitReportBtn.addEventListener('click', showDailyReport);
+            
+            // Modal close events
+            closeModal.addEventListener('click', () => {
+                addProductModal.style.display = 'none';
+                editingProductId = null;
+            });
+            closeLocationsModal.addEventListener('click', () => {
+                locationsModal.style.display = 'none';
+            });
+            closeSellModal.addEventListener('click', () => {
+                sellModal.style.display = 'none';
+                sellingProductId = null;
+            });
+            closeReportModal.addEventListener('click', () => {
+                reportModal.style.display = 'none';
+            });
+            
+            // Cancel buttons
+            cancelBtn.addEventListener('click', () => {
+                addProductModal.style.display = 'none';
+                editingProductId = null;
+            });
+            closeLocationsBtn.addEventListener('click', () => {
+                locationsModal.style.display = 'none';
+            });
+            cancelSellBtn.addEventListener('click', () => {
+                sellModal.style.display = 'none';
+                sellingProductId = null;
+            });
+            cancelReportBtn.addEventListener('click', () => {
+                reportModal.style.display = 'none';
+            });
+            
+            // Action buttons
+            saveProductBtn.addEventListener('click', saveProduct);
+            addLocationBtn.addEventListener('click', addLocation);
+            confirmSellBtn.addEventListener('click', confirmSale);
+            sendReportBtn.addEventListener('click', () => {
+                showToast("Report submission will be implemented in backend", "warning");
+                reportModal.style.display = 'none';
+            });
+            
+            // Undo button
+            undoBtn.addEventListener('click', undoDelete);
+            
+            // Sell quantity change
+            sellQuantity.addEventListener('input', updateSellTotal);
+            
+            // Sort table headers
+            document.querySelectorAll('th.sortable').forEach(header => {
+                header.addEventListener('click', () => {
+                    const column = header.dataset.sort;
+                    
+                    // Toggle direction
+                    if (currentSort.column === column) {
+                        currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        currentSort.column = column;
+                        currentSort.direction = 'asc';
+                    }
+                    
+                    // Update sort indicators
+                    document.querySelectorAll('th i.fa-sort').forEach(icon => {
+                        icon.className = 'fas fa-sort';
+                    });
+                    
+                    const icon = header.querySelector('i');
+                    icon.className = currentSort.direction === 'asc' ? 'fas fa-sort-up' : 'fas fa-sort-down';
+                    
+                    // Sort and render
+                    sortProducts(inventory, currentSort.column, currentSort.direction);
+                    renderTable();
+                });
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (event) => {
+                if (event.target === addProductModal) {
+                    addProductModal.style.display = 'none';
+                    editingProductId = null;
+                }
+                if (event.target === locationsModal) {
+                    locationsModal.style.display = 'none';
+                }
+                if (event.target === sellModal) {
+                    sellModal.style.display = 'none';
+                    sellingProductId = null;
+                }
+                if (event.target === reportModal) {
+                    reportModal.style.display = 'none';
+                }
+            });
+            
+            // Allow Enter key to save in modal
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    if (addProductModal.style.display === 'flex') {
+                        saveProduct();
+                    } else if (locationsModal.style.display === 'flex' && document.activeElement === newLocationName) {
+                        addLocation();
+                    } else if (sellModal.style.display === 'flex') {
+                        confirmSale();
+                    }
+                }
+                if (event.key === 'Escape') {
+                    if (addProductModal.style.display === 'flex') {
+                        addProductModal.style.display = 'none';
+                        editingProductId = null;
+                    } else if (locationsModal.style.display === 'flex') {
+                        locationsModal.style.display = 'none';
+                    } else if (sellModal.style.display === 'flex') {
+                        sellModal.style.display = 'none';
+                        sellingProductId = null;
+                    } else if (reportModal.style.display === 'flex') {
+                        reportModal.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Make functions available globally for onclick attributes
+        window.editProduct = editProduct;
+        window.sellProduct = sellProduct;
+        window.deleteProduct = deleteProduct;
+        window.editLocation = editLocation;
+        window.removeLocation = removeLocation;
+
+        // Event Listeners for login
+        loginButton.addEventListener('click', () => {
+            const username = loginUsername.value.trim();
+            const password = loginPassword.value.trim();
+            
+            if (!username || !password) {
+                showLoginError('Please enter username and password');
+                return;
+            }
+            
+            login(username, password);
+        });
+        
+        // Allow Enter key to login
+        loginPassword.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                loginButton.click();
+            }
+        });
+        
+        logoutButton.addEventListener('click', logout);
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            checkExistingLogin();
+        });
+    </script>
+</body>
+</html>
